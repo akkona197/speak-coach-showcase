@@ -2,7 +2,7 @@
 
 A web app for Vietnamese adults to practise English every day: speak with an AI partner, get corrections after the session, and review each mistake on a spaced schedule until it sticks.
 
-**Live demo:** https://speak-coach-eight.vercel.app (free sign-up with a name and PIN, 20 AI calls per day)
+**Live demo:** https://speak-coach-eight.vercel.app (free sign-up with a name and PIN, 100 AI calls per day)
 
 > Bản tiếng Việt ngắn: Speak Coach là app web luyện tiếng Anh cho người Việt đi làm. Người học nói chuyện với Coach, cuối buổi mới xem lỗi, và mỗi lỗi được hẹn ôn lại sau 1, 3, 7 ngày. Có thêm từ mới theo chủ đề, nghe chép chính tả, viết ngắn có sửa, tình huống công việc và lộ trình IELTS 2 năm tự đăng ký.
 
@@ -42,7 +42,7 @@ Speak Coach is built around one loop:
 ## Design decisions
 
 - **No correction while speaking.** Interruptions stop people from talking. All feedback waits for the recap.
-- **A fast reply and a slow review.** Each spoken turn makes two model calls: a small model answers in about a second, while a larger model reviews the utterance in the background. The review is attached to the saved turn afterwards.
+- **Reply first, review in the background.** Each spoken turn makes two model calls: one answers the learner, the other reviews the utterance in the background. The review is attached to the saved turn afterwards.
 - **Review is retrieval, not re-reading.** In due review the answer is hidden. Peeking or failing sends the item back to tomorrow, and only an unaided first-try recall lengthens the interval.
 - **No separate schedule table.** Due dates are derived from saved activity, so the review history and the schedule cannot drift apart.
 - **Prompts stay on the server.** The browser sends a task name and checked parameters. It never sends prompt text.
@@ -61,7 +61,7 @@ flowchart LR
 - **Client:** one HTML file in vanilla JavaScript. Speech recognition and speech synthesis use the browser's Web Speech API, with typing as a fallback.
 - **Server:** stateless serverless functions on Vercel for login, model calls, saved activity, profile, events and owner statistics.
 - **Database:** Neon Postgres. Tables are created on first request and guarded by a schema version check.
-- **Models:** a small fast model for spoken replies, a larger model for reviews, vocabulary lessons and writing feedback. Model names are configuration, not code.
+- **Models:** one model for every task by default, with an optional separate fast model for spoken replies. Model names are configuration, not code.
 
 ### Data
 
@@ -76,7 +76,7 @@ flowchart LR
 
 ## Cost and abuse controls
 
-- Daily call limit per account (20 for self-registered accounts, configurable) and a shared daily cap across all free accounts.
+- Daily call limit per account (100 for self-registered accounts, configurable) and a shared daily cap across all free accounts.
 - Background reviews do not count against the learner, and cannot exceed the number of spoken turns.
 - Sign-up limits per day, overall and per hashed IP address.
 - PINs are hashed with scrypt. Sessions are HMAC-signed HttpOnly cookies. Five failed logins lock the name for 15 minutes.
