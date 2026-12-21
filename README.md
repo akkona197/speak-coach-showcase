@@ -131,4 +131,4 @@ All rights reserved. This repository is public for viewing and evaluation only. 
 
 ---
 
-Yen Nhi · [GitHub](https://github.com/akkona197) · [LinkedIn](https://www.linkedin.com/in/nhi-phan-29b369195)
+Yen Nhi · [GitHub](https://github.com/akkona197) · [LinkedIn](https://www.linkedin.com/in/nhiphan197/)
